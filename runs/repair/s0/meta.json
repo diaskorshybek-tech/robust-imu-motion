@@ -1,0 +1,34 @@
+{
+ "seed": 0,
+ "r0_iters": 2000,
+ "branch_iters": 800,
+ "batch": 128,
+ "history_frames": 40,
+ "software": {
+  "python": "3.13.18",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.3",
+  "cpu": "x86_64",
+  "threads": 1
+ },
+ "gru_params": 188214,
+ "r0_train_s": 771.0,
+ "E_train_s": 180.5,
+ "E_checks": {
+  "gru_params_changed": true,
+  "frozen_backbone_unchanged": true,
+  "backbone": null
+ },
+ "C_train_s": 429.0,
+ "C_checks": {
+  "gru_params_changed": true,
+  "frozen_backbone_unchanged": true,
+  "backbone": "runs/pose/lstm_s0"
+ },
+ "D_train_s": 418.6,
+ "D_checks": {
+  "gru_params_changed": true,
+  "frozen_backbone_unchanged": true,
+  "backbone": "runs/pose/transformer_s0"
+ }
+}

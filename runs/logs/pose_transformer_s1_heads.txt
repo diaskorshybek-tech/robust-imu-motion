@@ -1,0 +1,4 @@
+/home/claude/robust_imu_motion/src/training/train_pose.py:141: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log.log(stage="heads", it=it, loss=loss.item(), bce=float(l_c), vel=float(l_v))
+done {"arch": "transformer", "seed": 1, "best_select": 0.9616054594516754, "pose_train_s": 1810.7}

@@ -1,0 +1,10 @@
+[transformer s2] it 250 loss 0.9135 val clean 1.2349 gap 1.3805 (411s)
+[transformer s2] it 500 loss 0.6558 val clean 1.1187 gap 1.2582 (804s)
+[transformer s2] it 750 loss 0.5612 val clean 0.9508 gap 1.0859 (1062s)
+[transformer s2] it 1000 loss 0.5155 val clean 0.9233 gap 1.0603 (1318s)
+[transformer s2] it 1250 loss 0.4338 val clean 0.8897 gap 1.0232 (1588s)
+[transformer s2] it 1500 loss 0.4784 val clean 0.9161 gap 1.0487 (1866s)
+/home/claude/robust_imu_motion/src/training/train_pose.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  x = x[:, CTX:]
+done {"arch": "transformer", "seed": 2, "best_select": 0.9564148485660553, "pose_train_s": 1866.0}

@@ -1,0 +1,6 @@
+fault schedule 2098c59c4593  trials 1186
+[s0 lstm] clean MPJPE 6.04 cm  ang 6.95  SIP 12.96  drift10s 0.666 m (0s)
+   C: gap MPJPE 6.33  limb 11.83  rec 6.05  sensor ori 13.0 deg  disp 17.5 cm (73s)
+[s0 transformer] clean MPJPE 5.65 cm  ang 5.74  SIP 12.62  drift10s 0.663 m (1s)
+   D: gap MPJPE 5.96  limb 11.77  rec 5.64  sensor ori 13.0 deg  disp 17.0 cm (74s)
+   E: gap MPJPE 5.96  limb 11.84  rec 5.64  sensor ori 13.1 deg  disp 17.0 cm (85s)

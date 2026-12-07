@@ -1,0 +1,57 @@
+{
+  "research_questions": [
+    "Does a compact Transformer recover pose more accurately than a capacity-matched LSTM under identical data, augmentation and budget? (B vs A, D vs C)",
+    "Does a task-aware GRU improve recovery when one limb IMU drops out for 100-500 ms? (D vs B, C vs A)",
+    "Does downstream pose supervision add value over sensor-only reconstruction? (D vs E)"
+  ],
+  "variants": {
+    "A": {"backbone": "lstm", "missing_sensor": "causal last-valid fill"},
+    "B": {"backbone": "transformer", "missing_sensor": "causal last-valid fill"},
+    "C": {"backbone": "lstm", "missing_sensor": "GRU, sensor + pose losses through frozen LSTM"},
+    "D": {"backbone": "transformer", "missing_sensor": "GRU, sensor + pose losses through frozen Transformer"},
+    "E": {"backbone": "transformer", "missing_sensor": "GRU, sensor loss only (matched updates)"}
+  },
+  "shared_checkpoints": "B, D, E share the Transformer of each seed; A, C share the LSTM; C, D, E branch from the same sensor-loss GRU (R0) of each seed",
+  "seeds": [0, 1, 2],
+  "seeded_for_all_variants": true,
+  "data": {
+    "source": "LAFAN1 (Ubisoft La Forge), 5 subjects, 77 takes, 30 fps BVH, CC BY-NC-ND 4.0",
+    "substitution_note": "AMASS / DIP-IMU / TotalCapture are registration-gated and were not available in the build environment; the pipeline keeps the same 72-feature sequence contract so a DIP-IMU/AMASS adapter can be dropped in",
+    "rate_hz": 60,
+    "splits": {"train": [1, 2, 3], "validation": [4], "test": [5]},
+    "virtual_imu": "rigid attachment p = o + R d, orientation = segment orientation, acceleration = TransPose smoothed 2nd difference (k=4), gravity-compensated world frame, then pelvis-frame packing"
+  },
+  "pose_window": {"past": 20, "future": 5, "lookahead_ms": 83.3, "note": "every pose, contact and velocity output at t depends only on repaired inputs in [t-20, t+5]"},
+  "repair_causality": "GRU restarted from zero state on a 40-frame buffered history when a gap opens; uses past samples only",
+  "models": {
+    "lstm": "3 stages x [Linear -> ReLU -> 2-layer biLSTM(82) -> Linear], 866,826 params",
+    "transformer": "3 stages x [Linear -> learned positions -> 2 pre-LN encoder blocks (d=128, 4 heads, FFN 256) -> LayerNorm -> Linear], 865,320 params",
+    "heads": "B1 contact biLSTM(64) x2, B2 root velocity causal LSTM(128) x2, 453,765 params, same for both backbones",
+    "gru": "2-layer GRU, 128 hidden, 84 inputs (72 readings + 6 mask + 6 gap age) -> 54 outputs (6 x [3 acc + 6D]), 188,214 params"
+  },
+  "training": {
+    "pose": {"iters": 1500, "batch_windows": 256, "optimizer": "AdamW lr 1e-3 wd 1e-4, 100-iter warmup, cosine to 2%", "augmentation": "random world yaw; p=0.5 one limb gap 6-30 frames with causal fill (identical draws for both backbones)",
+             "loss": "100*MSE(leaf) + 100*MSE(full) + 10*MSE(6D reduced), dense over the 26-frame window"},
+    "heads": {"iters": 600, "fit_to": "frozen backbone predictions", "loss": "BCE(contact) + TransPose L_vel(n in 1,3,9,26)"},
+    "repair": {"R0_iters": 2000, "branch_iters": 800, "batch": 128, "curriculum": "max gap 6 -> 30 frames over first 60% of R0",
+               "sensor_loss": "normalised acc MSE + 10 * rotation Frobenius MSE on missing readings only",
+               "pose_loss": "same pose loss through the frozen backbone (C, D only)"},
+    "selection_rule": "pose backbone: best of checks every 250 iters on 0.5*(clean + hold-filled gap) centre-frame validation loss (subject 4); repair: final checkpoint"
+  },
+  "fault_protocol": {"sensors": ["l_forearm", "r_forearm", "l_shank", "r_shank"], "lengths_frames": [6, 12, 18, 24, 30],
+                     "one_gap_per_trial": true, "min_history_frames": 60, "block_frames": 150,
+                     "manifest": "data/manifests/faults/test_faults.json (seed 2026, SHA-256 recorded)",
+                     "recovery_window_frames": 30},
+  "metrics": {
+    "mpjpe_cm": "root-aligned joint position error over 22 joints after FK with predicted vs reference local rotations; ignored joints identity in both; root orientation = pelvis IMU",
+    "ang_deg": "mean geodesic error of global joint rotations over 22 joints",
+    "sip_deg": "global rotation error of hips and shoulders (joints 1, 2, 16, 17)",
+    "jitter": "mean jerk of predicted root-relative joint positions, third difference x 60^3, units 100 m/s^3",
+    "foot_sliding_cms": "horizontal speed of predicted world ankle during reference (pseudo-label) contact",
+    "contact_f1": "predicted p>0.5 vs pseudo-labels (ankle speed < 0.008 m/frame), heuristic labels",
+    "root_drift_m": "horizontal error of root displacement over 1/2/5/10 s horizons, re-aligned at each segment start",
+    "displacement_err_cm": "horizontal root displacement error over [onset-6, onset+L+30] per fault trial"
+  },
+  "contrasts": ["D-B", "C-A", "D-C", "B-A", "D-E"],
+  "uncertainty": "per-seed mean paired difference with 95% cluster bootstrap CI over the 13 test sequences; mean and SD across 3 seeds"
+}

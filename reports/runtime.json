@@ -1,0 +1,28 @@
+{
+ "hardware": "x86_64",
+ "threads": 1,
+ "torch": "2.15.0+cu132",
+ "lookahead_frames": 5,
+ "lookahead_ms": 83.3,
+ "window_frames": [
+  20,
+  5
+ ],
+ "lstm": {
+  "pose_params": 866826,
+  "head_params": 453765,
+  "ms_per_frame_pose": 3.381,
+  "ms_per_frame_pose_heads": 4.839
+ },
+ "transformer": {
+  "pose_params": 865320,
+  "head_params": 453765,
+  "ms_per_frame_pose": 1.909,
+  "ms_per_frame_pose_heads": 3.995
+ },
+ "gru": {
+  "params": 188214,
+  "ms_per_step": 0.256,
+  "ms_restart_40_frame_history": 1.721
+ }
+}

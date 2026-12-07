@@ -1,0 +1,10 @@
+[lstm s1] it 250 loss 0.8500 val clean 1.2415 gap 1.3529 (174s)
+[lstm s1] it 500 loss 0.5767 val clean 1.1510 gap 1.2620 (359s)
+[lstm s1] it 750 loss 0.4616 val clean 1.0970 gap 1.2084 (512s)
+[lstm s1] it 1000 loss 0.4489 val clean 1.0532 gap 1.1635 (672s)
+[lstm s1] it 1250 loss 0.4279 val clean 1.0195 gap 1.1288 (867s)
+[lstm s1] it 1500 loss 0.4357 val clean 1.0090 gap 1.1192 (1034s)
+/home/claude/robust_imu_motion/src/training/train_pose.py:141: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log.log(stage="heads", it=it, loss=loss.item(), bce=float(l_c), vel=float(l_v))
+done {"arch": "lstm", "seed": 1, "best_select": 1.0640948414802551, "pose_train_s": 1033.9}

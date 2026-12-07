@@ -1,0 +1,9 @@
+# LAFAN1-derived arrays: CC BY-NC-ND 4.0, no redistribution of derivatives (rebuild with scripts/setup.sh)
+data/raw/
+data/processed/
+# large regenerable caches of the clean evaluation pass
+runs/evaluation/clean_*.npz
+runs/smoke/
+__pycache__/
+*.pyc
+.pytest_cache/

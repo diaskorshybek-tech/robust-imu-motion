@@ -1,0 +1,33 @@
+{
+ "arch": "lstm",
+ "seed": 0,
+ "iters": 1500,
+ "head_iters": 600,
+ "batch": 256,
+ "lr": 0.001,
+ "window": [
+  20,
+  5
+ ],
+ "best_select": 1.0714031457901,
+ "pose_params": 866826,
+ "head_params": 453765,
+ "pose_train_s": 899.6,
+ "head_train_s": 301.5,
+ "selection_rule": "min over val checks of 0.5*(clean + hold-filled-gap) centre-frame pose loss, subject 4",
+ "final_val": {
+  "clean": 1.014817237854004,
+  "clean_contact_bce": 0.21445782482624054,
+  "clean_vel": 5.784655570983887,
+  "gap": 1.1279890537261963,
+  "gap_contact_bce": 0.23543871939182281,
+  "gap_vel": 7.122739791870117
+ },
+ "software": {
+  "python": "3.13.18",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.3",
+  "cpu": "x86_64",
+  "threads": 1
+ }
+}

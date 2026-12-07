@@ -1,0 +1,9 @@
+{
+ "trials_per_variant_seed": 1186,
+ "test_sequences": 13,
+ "seeds": [
+  0,
+  1,
+  2
+ ]
+}
